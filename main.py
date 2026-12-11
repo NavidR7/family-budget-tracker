@@ -47,6 +47,17 @@ from pathlib import Path
 
 DATA_FILE = Path("budget.csv")
 CSV_FIELDS = ["record_type", "amount", "category", "description"]
+DIVIDER = "=" * 58
+GREEN = "\033[32m"
+RED = "\033[31m"
+YELLOW = "\033[33m"
+RESET = "\033[0m"
+
+
+def print_banner():
+    print(DIVIDER)
+    print("FAMILY BUDGET TRACKER".center(len(DIVIDER)))
+    print(DIVIDER)
 
 
 def load_budget(filename=DATA_FILE):
@@ -151,44 +162,67 @@ def show_summary(budget):
     total_spending = sum(category_totals.values())
     remaining = budget["income"] - total_spending
 
-    print("\n--- Monthly Budget Summary ---")
+    print(f"\n{DIVIDER}")
+    print("MONTHLY BUDGET SUMMARY")
+    print(DIVIDER)
     print(f"Income:         ${budget['income']:.2f}")
     print(f"Total spending: ${total_spending:.2f}")
 
+    print(f"\n{DIVIDER}")
+    print("SPENDING BY CATEGORY")
+    print(DIVIDER)
     if category_totals:
-        print("\nSpending by category:")
+        category_width = max(
+            len("Category"),
+            max(len(category) for category in category_totals),
+        )
+        print(
+            f"{'Category':<{category_width}}  "
+            f"{'Amount':>12}  {'% of income':>14}"
+        )
         for category, total in sorted(category_totals.items()):
             if budget["income"] > 0:
                 percentage = total / budget["income"] * 100
-                percentage_text = f"{percentage:.1f}% of income"
+                percentage_text = f"{percentage:.1f}%"
             else:
-                percentage_text = "N/A (income is $0.00)"
-            print(f"  {category}: ${total:.2f} ({percentage_text})")
+                percentage_text = "N/A"
+            print(
+                f"{category:<{category_width}}  "
+                f"${total:>11.2f}  {percentage_text:>14}"
+            )
             if budget["income"] > 0 and total / budget["income"] > 0.3:
-                print("    Heads up, this category is over 30% of your income")
+                warning = "Heads up, this category is over 30% of your income"
+                print(f"{YELLOW}{warning}{RESET}")
 
+        print(f"\n{DIVIDER}")
         biggest_category = max(category_totals, key=category_totals.get)
         print(
-            f"\nBiggest category: {biggest_category} "
+            f"Biggest category: {biggest_category} "
             f"(${category_totals[biggest_category]:.2f})"
         )
     else:
-        print("\nNo expenses have been added yet.")
+        print("No expenses have been added yet.")
 
+    print(f"\n{DIVIDER}")
     if remaining > 0:
-        print(f"Under budget by: ${remaining:.2f}")
+        status = f"Under budget by: ${remaining:.2f}"
+        print(f"{GREEN}{status}{RESET}")
     elif remaining < 0:
-        print(f"Over budget by:  ${abs(remaining):.2f}")
+        status = f"Over budget by:  ${abs(remaining):.2f}"
+        print(f"{RED}{status}{RESET}")
     else:
         print("On budget.")
-    print()
+    print(DIVIDER)
 
 
 def main():
     budget = load_budget()
-    print("Family Budget Tracker")
+    print_banner()
 
     while True:
+        print(f"\n{DIVIDER}")
+        print("MAIN MENU")
+        print(DIVIDER)
         print("1. Update monthly income")
         print("2. Add an expense")
         print("3. View monthly summary")

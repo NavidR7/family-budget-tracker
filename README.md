@@ -17,3 +17,4 @@ A Python program that tracks a family's monthly income and expenses by category 
 - Warns you when a category is over 30% of income
 - Input checking so letters or negative numbers don't crash it
 - Saves everything to budget.csv and loads it next time
+- Colored output with a title banner and lined up columns
