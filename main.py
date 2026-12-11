@@ -15,6 +15,9 @@
 # Copilot Prompt 5:
 # Explain how the save and load functions work, and help me test the program with a few different inputs to see if anything breaks.
 #
+# Copilot Prompt 6:
+# Make the program look nicer in the terminal without adding any packages. Add a title banner at the top, divider lines between sections, line up the category names and amounts in neat columns in the summary, and use simple ANSI colors: green for under budget, red for over budget, and yellow for the "Heads up" warning. Do not change the AI DEVELOPMENT LOG comments at the top, and keep the Heads up warning check in show_summary working the same way.
+#
 # One problem or bug I encountered:
 # When I added my own warning for big categories I put the print line at the wrong indent. Python gave me "IndentationError: expected an indented block after 'if' statement on line 125" and the program would not even start.
 #
